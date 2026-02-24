@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Arpita 🌸</title>
+
+    <!-- Google Font: Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- canvas-confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { quicksand: ['Quicksand', 'sans-serif'] },
+                    keyframes: {
+                        gradientShift: {
+                            '0%,100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        floatUp: {
+                            '0%,100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulse2: {
+                            '0%,100%': { boxShadow: '0 0 0 0 rgba(244,114,182,0.5)' },
+                            '50%': { boxShadow: '0 0 0 16px rgba(244,114,182,0)' },
+                        },
+                        fadeInUp: {
+                            from: { opacity: '0', transform: 'translateY(28px) scale(0.97)' },
+                            to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        fadeOut: {
+                            from: { opacity: '1' },
+                            to: { opacity: '0', transform: 'scale(0.95)' },
+                        },
+                        popIn: {
+                            '0%': { transform: 'scale(0) rotate(-15deg)', opacity: '0' },
+                            '70%': { transform: 'scale(1.1) rotate(3deg)', opacity: '1' },
+                            '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' },
+                        },
+                        heartBeat: {
+                            '0%,100%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.15)' },
+                            '50%': { transform: 'scale(1)' },
+                            '75%': { transform: 'scale(1.08)' },
+                        },
+                        msgSwap: {
+                            from: { opacity: '0', transform: 'translateY(10px)' },
+                            to: { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        wobble: {
+                            '0%,100%': { transform: 'rotate(-4deg) scale(1)' },
+                            '50%': { transform: 'rotate(4deg) scale(1.06)' },
+                        },
+                    },
+                    animation: {
+                        gradientShift: 'gradientShift 8s ease infinite',
+                        floatUp: 'floatUp 3s ease-in-out infinite',
+                        pulse2: 'pulse2 2s ease-in-out infinite',
+                        fadeInUp: 'fadeInUp 0.55s cubic-bezier(0.34,1.56,0.64,1) both',
+                        fadeOut: 'fadeOut 0.35s ease forwards',
+                        popIn: 'popIn 0.65s cubic-bezier(0.34,1.56,0.64,1) both',
+                        heartBeat: 'heartBeat 1.4s ease-in-out infinite',
+                        msgSwap: 'msgSwap 0.4s ease both',
+                        wobble: 'wobble 3s ease-in-out infinite',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffd6e7, #ffecf5, #e8d5ff, #ffdecf, #ffd6e7);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism card */
+        .glass {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 8px 40px rgba(244, 114, 182, 0.18),
+                0 2px 10px rgba(200, 100, 180, 0.10),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+        }
+
+        /* YES button */
+        #btn-yes {
+            background: linear-gradient(135deg, #f9a8d4, #f472b6, #ec4899);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, filter 0.2s ease;
+            box-shadow: 0 6px 22px rgba(244, 114, 182, 0.55);
+            animation: pulse2 2s ease-in-out infinite;
+        }
+
+        #btn-yes:hover {
+            box-shadow: 0 12px 36px rgba(244, 114, 182, 0.7);
+            filter: brightness(1.06);
+        }
+
+        #btn-yes:active {
+            filter: brightness(0.96);
+            transform: scale(0.97);
+        }
+
+        /* NO button */
+        #btn-no {
+            background: linear-gradient(135deg, #d8b4fe, #c084fc);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 18px rgba(192, 132, 252, 0.42);
+        }
+
+        #btn-no:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(192, 132, 252, 0.55);
+        }
+
+        #btn-no:active {
+            transform: scale(0.95);
+        }
+
+        /* Decorative floating blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Text message swap animation trigger */
+        .animate-msgSwap {
+            animation: msgSwap 0.4s ease both;
+        }
+
+        /* Happy screen */
+        #happy-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(135deg, #fff0f8, #f3e8ff, #fde8d8);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px 20px;
+            animation: fadeInUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        #happy-screen.show {
+            display: flex;
+        }
+
+        /* Confetti canvas overlay */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10000;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Buttons always stay equal size, side by side */
+        #btns-wrap {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+        }
+
+        #btn-yes,
+        #btn-no {
+            flex: 1 1 0;
+            max-width: 180px;
+            min-width: 0;
+            padding: 12px 16px;
+            line-height: 1.3;
+            word-break: keep-all;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Decorative blobs -->
+    <div class="blob w-80 h-80 bg-pink-300" style="top:-80px; left:-80px; animation: floatUp 9s ease-in-out infinite;">
+    </div>
+    <div class="blob w-64 h-64 bg-purple-300"
+        style="top:30%; right:-60px; animation: floatUp 11s ease-in-out 2s infinite;"></div>
+    <div class="blob w-52 h-52 bg-orange-200"
+        style="bottom:5%; left:8%; animation: floatUp 7s ease-in-out 4s infinite;"></div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ══════════════ MAIN CARD ══════════════ -->
+    <div id="main-card"
+        class="glass rounded-3xl p-8 sm:p-10 max-w-md w-full text-center relative z-10 animate-fadeInUp">
+
+        <!-- Emoji -->
+        <div id="main-emoji" class="text-7xl sm:text-8xl mb-5 select-none"
+            style="animation: wobble 3s ease-in-out infinite; display: inline-block; filter: drop-shadow(0 4px 14px rgba(249,168,201,0.55));">
+            🥺
+        </div>
+
+        <!-- Heading -->
+        <h1 id="main-heading" class="text-xl sm:text-2xl font-bold text-pink-700 leading-snug mb-3 tracking-tight">
+            Arpita ky aapne mujhe maaf kiya?&nbsp;🥺
+        </h1>
+
+        <!-- Sub text -->
+        <p id="main-sub" class="text-sm sm:text-base text-purple-500 font-semibold mb-8 leading-relaxed">
+            Please answer honestly... 💕
+        </p>
+
+        <!-- Buttons -->
+        <div id="btns-wrap">
+            <button id="btn-yes" onclick="handleYes()"
+                class="rounded-full text-sm sm:text-base font-bold tracking-wide">
+                Yes&nbsp;💖
+            </button>
+            <button id="btn-no" onclick="handleNo()" class="rounded-full text-sm sm:text-base font-bold tracking-wide">
+                No&nbsp;😤
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <p class="mt-8 text-xs text-pink-400 font-semibold tracking-wide">
+            Made with 💗 just for Arpita
+        </p>
+    </div>
+
+    <!-- ══════════════ HAPPY SCREEN ══════════════ -->
+    <div id="happy-screen">
+        <div
+            style="font-size: 100px; animation: popIn 0.7s cubic-bezier(0.34,1.8,0.64,1) both, heartBeat 2s ease-in-out 0.8s infinite; filter: drop-shadow(0 8px 24px rgba(244,114,182,0.5)); margin-bottom: 28px;">
+            🥰
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-pink-600 mb-5 tracking-tight leading-tight">
+            Thank you, Arpita!&nbsp;❤️
+        </h2>
+
+        <div class="glass rounded-2xl px-6 py-5 max-w-xs sm:max-w-sm text-center"
+            style="animation: fadeInUp 0.7s 0.2s both;">
+            <p class="text-purple-700 font-semibold text-sm sm:text-base leading-relaxed">
+                Your forgiveness means the world to me.&nbsp;🌸<br /><br />
+                You are the absolute best, and I promise to&nbsp;never repeat my mistakes.&nbsp;🤞<br /><br />
+                I truly appreciate you and your big, beautiful heart.&nbsp;✨<br /><br />
+                <span class="text-pink-500 font-bold">I am so grateful to have you. Thank you!&nbsp;💕</span>
+            </p>
+        </div>
+
+        <div class="mt-6 text-3xl" style="animation: floatUp 2.5s ease-in-out infinite;">
+            🌸&nbsp;💖&nbsp;🌸
+        </div>
+    </div>
+
+    <!-- ══════════════ SCRIPT ══════════════ -->
+    <script>
+        /* ──── State ──── */
+        let noCount = 0;
+        let phase = 'initial'; // 'initial' | 'loop'
+
+        /* ──── Emotional messages ──── */
+        const messages = [
+            { h: "Please sorry Arpita... meri galti thi 😭", s: "Main bahut sharminda hoon... 💔" },
+            { h: "Maan jao na please... 🥺", s: "Aapke bina chain nahi aata... 💗" },
+            { h: "Kitna rulaogi ab? 🥺", s: "Dil toot raha hai mera... please..." },
+            { h: "I am really very sorry yar... 😞", s: "Dil se maafi maang raha hoon... 🙏" },
+            { h: "Arpiiiita please... ruk jao 😢", s: "Tumhari dosti meri jaan se zyada hai..." },
+            { h: "Bas ek baar maaf kar do... sirf ek baar 🥹", s: "Promise, aisa kabhi nahi hoga 🤞💕" },
+            { h: "Tumhara gussa bhi bahut pyaara hai... but please 😭", s: "Ab toh rona bhi aa raha hai yar..." },
+            { h: "Galti meri thi, saza kab tak doge? 🥺", s: "Sach mein bahut sorry hoon Arpita..." },
+        ];
+
+        const sadEmojis = ['🥺', '😭', '😢', '🙁', '😞', '🥹', '😿', '💔'];
+
+        /* ──── DOM refs ──── */
+        const elEmoji = document.getElementById('main-emoji');
+        const elHeading = document.getElementById('main-heading');
+        const elSub = document.getElementById('main-sub');
+        const elBtnYes = document.getElementById('btn-yes');
+        const elBtnNo = document.getElementById('btn-no');
+        const elCard = document.getElementById('main-card');
+        const elHappy = document.getElementById('happy-screen');
+
+        /* ──── YES handler ──── */
+        function handleYes() {
+            elCard.style.animation = 'fadeOut 0.4s ease forwards';
+            setTimeout(() => {
+                elCard.style.display = 'none';
+                elHappy.classList.add('show');
+                fireConfetti();
+            }, 380);
+        }
+
+        /* ──── NO handler ──── */
+        function handleNo() {
+            noCount++;
+
+            /* Switch button labels on first 'No' click */
+            if (phase === 'initial') {
+                elBtnYes.textContent = 'Haa Maaf Kiya ❤️';
+                elBtnNo.textContent = 'Nhi Mene Maaf Nhi Kiya 💔';
+                phase = 'loop';
+            }
+
+            /* Cycle through emotional messages */
+            const msg = messages[(noCount - 1) % messages.length];
+
+            /* Animate the text elements out then swap content */
+            triggerTextAnim(elEmoji);
+            triggerTextAnim(elHeading);
+            triggerTextAnim(elSub);
+
+            setTimeout(() => {
+                elEmoji.textContent = sadEmojis[noCount % sadEmojis.length];
+                elHeading.textContent = msg.h;
+                elSub.textContent = msg.s;
+            }, 80);
+        }
+
+        /* ──── Text swap helper ──── */
+        function triggerTextAnim(el) {
+            el.classList.remove('animate-msgSwap');
+            void el.offsetWidth;
+            el.classList.add('animate-msgSwap');
+        }
+
+        /* ──── Confetti 🎉 ──── */
+        function fireConfetti() {
+            const colors = ['#f9a8d4', '#f472b6', '#c084fc', '#a78bfa', '#fdba74', '#fbbf24', '#86efac'];
+
+            // Burst from center
+            confetti({
+                particleCount: 160,
+                spread: 90,
+                origin: { y: 0.5 },
+                colors,
+                scalar: 1.2,
+            });
+
+            // Left cannon
+            setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: 0.6 }, colors }), 250);
+            // Right cannon
+            setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: 0.6 }, colors }), 250);
+
+            // Rain of hearts
+            setTimeout(() => {
+                const heartEmojis = ['💖', '💕', '💗', '🌸', '✨', '💝', '💓'];
+                const end = Date.now() + 3500;
+                (function rainLoop() {
+                    confetti({
+                        particleCount: 3,
+                        angle: 90,
+                        spread: 180,
+                        origin: { x: Math.random(), y: -0.1 },
+                        colors,
+                        shapes: ['circle'],
+                        scalar: 1.4,
+                        drift: (Math.random() - 0.5) * 1.5,
+                    });
+                    if (Date.now() < end) requestAnimationFrame(rainLoop);
+                })();
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
